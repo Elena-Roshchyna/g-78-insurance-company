@@ -5,6 +5,7 @@ import { PoliciesModule } from './policies/policies.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EmbeddingsModule } from './embeddings/embeddings-module.js';
 import { AiModule } from './ai/ai.module.js';
+import { VectorStorageModule } from './vector-storage/vector-storage.module.js';
 
 @Module({
   imports: [
@@ -22,7 +23,8 @@ import { AiModule } from './ai/ai.module.js';
     CarsModule,
     PoliciesModule,
     AiModule,
-    EmbeddingsModule
+    EmbeddingsModule,
+    VectorStorageModule,
   ],
 })
 export class AppModule {}
