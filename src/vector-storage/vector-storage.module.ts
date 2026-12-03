@@ -9,6 +9,7 @@ import { EmbeddingsModule } from '../embeddings/embeddings-module.js';
   controllers: [VectorStorageController],
   providers: [VectorStorageService, QdrantClient],
   imports: [EmbeddingsModule],
+  exports: [VectorStorageService],
 })
 export class VectorStorageModule {}
 

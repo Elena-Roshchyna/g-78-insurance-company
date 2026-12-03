@@ -7,9 +7,8 @@ export class VectorStorageController {
   constructor(private readonly service: VectorStorageService) {}
 
   @Post()
-  async saveToDB(@Body() saveDto: SaveToDbRequestDto): Promise<void> {
-    await this.service.saveToDb(saveDto);
+  async saveToDB(@Body() payloads: object[]): Promise<void> {
+    await this.service.saveToDb(payloads);
   }
 }
-
 
