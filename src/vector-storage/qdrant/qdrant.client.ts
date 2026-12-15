@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { QdrantPoint } from './types/qdrant-point.js';
 import axios from 'axios';
+import { QdrantResult } from './types/qdrant-result.js';
 
 @Injectable()
 export class QdrantClient {
@@ -29,6 +30,19 @@ export class QdrantClient {
         points: points,
       },
     );
+  }
+  async getRelevantChunks(embedding: number[]): Promise<QdrantResult[]> {
+    const response = await axios.post(
+      `${this.gdrantUrl}/collections/${this.collectionName}/points/search`,
+      {
+        vector: embedding,
+        limit: 5,
+        with_payload: true,
+        with_vector: false,
+      },
+    );
+
+    return response.data.result;
   }
 }
 
