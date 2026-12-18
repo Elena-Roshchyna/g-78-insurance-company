@@ -3,7 +3,7 @@ import { UsersModule } from './users/users.module.js';
 import { CarsModule } from './cars/cars.module.js';
 import { PoliciesModule } from './policies/policies.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { EmbeddingsModule } from './embeddings/embeddings-module.js';
+import { EmbeddingsModule } from './embeddings/embeddings.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { VectorStorageModule } from './vector-storage/vector-storage.module.js';
 import { IngestionModule } from './ingestion/ingestion.module.js';

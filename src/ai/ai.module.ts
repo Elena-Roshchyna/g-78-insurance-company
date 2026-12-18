@@ -6,5 +6,6 @@ import { GeminiClient } from './clients/gemini.client.js';
 @Module({
   controllers: [AiController],
   providers: [AiService, GeminiClient],
+  exports: [AiService],
 })
 export class AiModule {}

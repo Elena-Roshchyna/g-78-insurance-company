@@ -8,7 +8,7 @@ export class AiController {
 
   @Post('chat')
   async askAi(@Body() aiChatRequestDto: AiChatRequestDto): Promise<string> {
-    return await this.service.getResultFromAI(aiChatRequestDto);
+    return await this.service.getResultFromAI(aiChatRequestDto.message);
   }
 }
 

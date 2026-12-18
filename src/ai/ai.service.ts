@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { GeminiClient } from './clients/gemini.client.js';
-import { AiChatRequestDto } from './dto/ai-chat-request.dto.js';
 import { GeminiPart } from './types/gemini-part.js';
 import { GeminiContent } from './types/gemini-content.js';
 import { GeminiRequest } from './types/gemini-request.js';
@@ -9,9 +8,9 @@ import { GeminiRequest } from './types/gemini-request.js';
 export class AiService {
   constructor(private readonly client: GeminiClient) {}
 
-  async getResultFromAI(aiChatRequestDto: AiChatRequestDto): Promise<string> {
+  async getResultFromAI(prompt: string): Promise<string> {
     const part: GeminiPart = new GeminiPart();
-    part.text = aiChatRequestDto.message;
+    part.text = prompt;
 
     const content: GeminiContent = new GeminiContent();
     content.parts = [part];
@@ -22,5 +21,4 @@ export class AiService {
     return this.client.generateContent(geminiRequest);
   }
 }
-
 
