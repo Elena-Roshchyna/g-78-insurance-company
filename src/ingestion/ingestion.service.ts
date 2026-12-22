@@ -3,6 +3,8 @@ import { CleanService } from './clean.service.js';
 import { ChunkingService } from './chunking.service.js';
 import { VectorStorageService } from '../vector-storage/vector-storage.service.js';
 import { MultiformatExtractor } from './extractors/multiformat-extractor.js';
+import { Chunk } from './types/chunk.js';
+import { IngestDocumentDto } from './dto/ingest-document.dto.js';
 
 @Injectable()
 export class IngestionService {
@@ -13,23 +15,22 @@ export class IngestionService {
     private readonly vectorStorageService: VectorStorageService,
   ) {}
 
-  async ingest(file: Express.Multer.File): Promise<void> {
+  async ingest(
+    file: Express.Multer.File,
+    ingestDocumentDto: IngestDocumentDto,
+  ): Promise<void> {
     //   Получить содержимое файла
     const text: string = await this.multiformatExtractor.extract(file);
     //   Очистить файл от мусора
     const cleanedText: string = this.cleanService.cleanText(text);
     //   Поделить на чанки
-    const chunks: string[] =
-      this.chunkingService.chunkBySizeWithOverlap(cleanedText);
-    //   Преобразовать в payload
-    const payloads: object[] = this.mapChunksToPayloads(chunks);
-    //   Cохранить в векторную БД
-    await this.vectorStorageService.saveToDb(payloads);
-  }
+    const chunks: Chunk[] = this.chunkingService.chunkBySizeWithOverlap(
+      cleanedText,
+      file.originalname,
+      ingestDocumentDto,
+    );
 
-  private mapChunksToPayloads(chunks: string[]): object[] {
-    return chunks.map((chunk: string): object => ({ text: chunk }));
+    //   Cохранить в векторную БД
+    await this.vectorStorageService.saveToDb(chunks);
   }
 }
-
-

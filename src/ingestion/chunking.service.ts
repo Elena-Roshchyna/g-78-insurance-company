@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { IngestDocumentDto } from './dto/ingest-document.dto.js';
+import { Chunk } from './types/chunk.js';
 
 @Injectable()
 export class ChunkingService {
@@ -30,12 +32,37 @@ export class ChunkingService {
     return chunks;
   }
 
+// Создаём метод, который разобъет текст на чанки с перекрытием, но при
+// этом он ещё для каждого чанка сформирует объек Chunk
+  chunkBySizeWithOverlap(
+    text: string,
+    fileName: string,
+    ingestDocumentDto: IngestDocumentDto,
+  ): Chunk[] {
+    const chunks: Chunk[] = [];
+    const textParts: string[] = this.chunkOneBySizeWithOverlap(text);
+
+    for (let i: number = 0; i < textParts.length; i++) {
+      const chunk: Chunk = new Chunk();
+      chunk.docTitle = fileName;
+      chunk.text = textParts[i];
+      chunk.insuranceType = ingestDocumentDto.insuranceType;
+      chunk.departments = ingestDocumentDto.departments;
+      chunk.language = ingestDocumentDto.language;
+
+      chunks.push(chunk);
+    }
+
+    return chunks;
+  }
+
+
   // Задача: прокомментировать каждую строку кода функции chunkBySizeWithOverlap
   // так как вы её понимаете
   //   Разбивка по размеру с оверлэпом
   // В метод передаётся очищенный текст и метод должен будет вернуть
   // массив готовых чанков (строки)
-  chunkBySizeWithOverlap(text: string): string[] {
+  private chunkOneBySizeWithOverlap(text: string): string[] {
     // Получаем из .env размер одного чанка (в словах) и преобразуем
     // значение в число
     const chunkSize: number = Number(process.env.CHUNK_SIZE);

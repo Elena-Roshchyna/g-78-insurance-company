@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { EmbeddingsService } from '../embeddings/embeddings.service.js';
 import { VectorStorageService } from '../vector-storage/vector-storage.service.js';
+import { AiService } from '../ai/ai.service.js';
 
 
 @Injectable()
